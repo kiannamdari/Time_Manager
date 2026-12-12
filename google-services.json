@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "888288804163",
+    "firebase_url": "https://time-manager-1034a-default-rtdb.firebaseio.com",
+    "project_id": "time-manager-1034a",
+    "storage_bucket": "time-manager-1034a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:888288804163:android:d5825403e63e9c3d2c43f6",
+        "android_client_info": {
+          "package_name": "com.example.time_manager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDaNNkOwUO-7KXv6fmFZ7KHpVZ2Ek6gccY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
