@@ -125,7 +125,7 @@ def verify_user_token(id_token):
         return None
 
 
-def update_work_time(id_token, total_minutes, money_sended= None):
+def update_work_time(id_token, total_minutes):
     user = verify_user_token(id_token)
 
     if user is None:
@@ -139,14 +139,19 @@ def update_work_time(id_token, total_minutes, money_sended= None):
     database.child("worktime").set({
         "totalminutes": total_minutes,
         "updatedby": user["role"],
-        "money_sended": money_sended
     })
 
     return True
 
 def main():
-    print(date)
+# fetch data for add new worktime to before worktime
 
+    database = get_database()
+    time_stored = database.child("worktime").child("totalminutes").get()
+
+# program start
+
+    print(date)
     email = input("Email: ")
     password = getpass("Password: ")
 
@@ -163,7 +168,8 @@ def main():
     print(f"logedin by {role}")
 
     if role == "employer":
-        total_minutes = int(input("enter worktime:"))
+        new_minutes = int(input("enter worktime:"))
+        total_minutes = time_stored + new_minutes
         success = update_work_time(
             result["id_token"],
             total_minutes
@@ -177,11 +183,9 @@ def main():
         worked_time = (input("are you want to enter money and clear the time(yes/no):"))
         if worked_time == "yes":
             worked_time = 0
-            money_sended = True
             success = update_work_time(
                 result["id_token"],
-                worked_time,
-                money_sended
+                worked_time
             )
             if success:
                 print("updated successfuly")
