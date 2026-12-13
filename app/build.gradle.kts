@@ -43,7 +43,7 @@ android {
 
 chaquopy {
     defaultConfig {
-        version = "3.12"
+        version = "3.14"
 
         pip {
             install("requests")
